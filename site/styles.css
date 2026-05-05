@@ -1,0 +1,96 @@
+:root {
+  --bg: #f2efe8;
+  --panel: #fbf8f1;
+  --text: #183026;
+  --accent: #26547c;
+  --accent-strong: #16324f;
+  --muted: #6b7e74;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 10%, #d8e6d6 0%, transparent 40%),
+    radial-gradient(circle at 80% 0%, #d4e4ee 0%, transparent 35%),
+    var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  padding: 1rem 1rem 0.5rem;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  letter-spacing: 0.02em;
+}
+
+.topbar p {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 1rem 0.8rem;
+}
+
+.mode-btn {
+  border: 1px solid rgba(22, 50, 79, 0.15);
+  background: var(--panel);
+  color: var(--accent-strong);
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.mode-btn:hover {
+  transform: translateY(-1px);
+}
+
+.mode-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+main {
+  flex: 1;
+  padding: 0 1rem 1rem;
+}
+
+#map {
+  width: 100%;
+  height: min(74vh, 700px);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 32px rgba(24, 48, 38, 0.15);
+}
+
+footer {
+  padding: 0.5rem 1rem 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 700px) {
+  #map {
+    height: 68vh;
+  }
+
+  .topbar h1 {
+    font-size: 1.4rem;
+  }
+}
